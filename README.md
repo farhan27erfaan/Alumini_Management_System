@@ -131,31 +131,28 @@ flowchart LR
 ## Project Structure
 
 ```text
-alumni_mg - Copy/
-|-- backend/
-|   |-- server.js          # Express API, schemas, routes, chatbot, recommendations
-|   |-- fixAdmin.js        # Utility script to recreate the default admin account
-|   |-- package.json       # Backend dependencies and scripts
-|
-|-- public/
-|   |-- assets/
-|   |   `-- login.png      # Login page asset
-|
-|-- src/
-|   |-- App.js             # App routes and chatbot wrapper
-|   |-- context/
-|   |   `-- AuthContext.js # Login, register, auth state
-|   |-- components/
-|   |   |-- Login.js
-|   |   |-- Registration.js
-|   |   |-- StudentDashboard.js
-|   |   |-- AlumniDashboard.js
-|   |   |-- AdminDashboard.js
-|   |   |-- Chatbot.js
-|   |   `-- Navbar.js
-|
-|-- package.json           # Frontend dependencies and scripts
-`-- README.md
+alumni_mg/
+├── backend/
+│   ├── server.js
+│   ├── fixAdmin.js
+│   └── package.json
+├── public/
+│   └── assets/
+│       └── login.png
+├── src/
+│   ├── App.js
+│   ├── context/
+│   │   └── AuthContext.js
+│   └── components/
+│       ├── Login.js
+│       ├── Registration.js
+│       ├── StudentDashboard.js
+│       ├── AlumniDashboard.js
+│       ├── AdminDashboard.js
+│       ├── Chatbot.js
+│       └── Navbar.js
+├── package.json
+└── README.md
 ```
 
 ---
@@ -164,17 +161,17 @@ alumni_mg - Copy/
 
 ### Prerequisites
 
-Install these before running the project:
+Install the following:
 
 - Node.js
 - npm
-- MongoDB running locally, or a MongoDB Atlas connection string
+- MongoDB (Local) or MongoDB Atlas
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/kirubakaran232/Alumni-management-system.git
-cd alumni_mg
+git clone https://github.com/farhan27erfaan/Alumini_Management_System.git
+cd Alumni-management-system
 ```
 
 ### 2. Install Frontend Dependencies
@@ -190,9 +187,9 @@ cd backend
 npm install
 ```
 
-### 4. Configure the Backend
+### 4. Configure Environment Variables
 
-Create a `.env` file inside `backend/`:
+Create a `.env` file inside the `backend` folder:
 
 ```env
 PORT=5000
@@ -200,28 +197,28 @@ MONGODB_URI=mongodb://127.0.0.1:27017/alumni_db
 JWT_SECRET=replace-this-with-a-strong-secret
 ```
 
-### 5. Start the Backend
+### 5. Start Backend
 
 ```bash
 cd backend
 npm run dev
 ```
 
-The API will run at:
+Backend runs on:
 
 ```text
 http://localhost:5000
 ```
 
-### 6. Start the Frontend
+### 6. Start Frontend
 
-Open a second terminal from the project root:
+Open another terminal:
 
 ```bash
 npm start
 ```
 
-The React app will run at:
+Frontend runs on:
 
 ```text
 http://localhost:3000
@@ -231,17 +228,15 @@ http://localhost:3000
 
 ## Environment Variables
 
-| Variable | Required | Default | Description |
-| --- | --- | --- | --- |
-| `PORT` | No | `5000` | Backend server port |
-| `MONGODB_URI` | No | `mongodb://127.0.0.1:27017/alumni_db` | MongoDB database connection |
-| `JWT_SECRET` | Recommended | `your-secret-key` | Secret used to sign JWT tokens |
+| Variable | Required | Description |
+| --- | --- | --- |
+| `PORT` | No | Backend server port |
+| `MONGODB_URI` | Yes | MongoDB connection string |
+| `JWT_SECRET` | Yes | Secret used for JWT tokens |
 
 ---
 
 ## Default Admin Login
-
-The backend creates a default admin account on startup if it does not already exist.
 
 ```text
 Email: admin@college.edu
@@ -249,7 +244,7 @@ Password: admin123
 Role: admin
 ```
 
-You can also recreate the admin user with:
+To recreate the admin account:
 
 ```bash
 cd backend
@@ -264,148 +259,64 @@ node fixAdmin.js
 
 | Command | Description |
 | --- | --- |
-| `npm start` | Starts the React development server |
-| `npm run build` | Creates a production build |
-| `npm test` | Runs the test runner |
-| `npm run eject` | Ejects Create React App configuration |
+| `npm start` | Start development server |
+| `npm run build` | Create production build |
+| `npm test` | Run tests |
+| `npm run eject` | Eject CRA configuration |
 
 ### Backend
 
 | Command | Description |
 | --- | --- |
-| `npm start` | Starts the Express server |
-| `npm run dev` | Starts the server with Nodemon |
-| `node fixAdmin.js` | Recreates the default admin account |
+| `npm start` | Start Express server |
+| `npm run dev` | Start server using Nodemon |
+| `node fixAdmin.js` | Recreate admin account |
 
 ---
 
 ## API Highlights
 
-<details>
-<summary><strong>Authentication</strong></summary>
+### Authentication
 
-| Method | Endpoint | Purpose |
-| --- | --- | --- |
-| `POST` | `/api/auth/register` | Register a new user |
-| `POST` | `/api/auth/login` | Login and receive a token |
-| `GET` | `/api/auth/me` | Get the authenticated user |
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `GET /api/auth/me`
 
-</details>
+### Student
 
-<details>
-<summary><strong>Student</strong></summary>
+- `GET /api/student/dashboard`
+- `GET /api/student/recommendations`
+- `POST /api/connections/request`
 
-| Method | Endpoint | Purpose |
-| --- | --- | --- |
-| `GET` | `/api/student/dashboard` | Load student dashboard data |
-| `GET` | `/api/student/recommendations` | Get alumni and opportunity recommendations |
-| `GET` | `/api/alumni/profiles` | Browse alumni profiles |
-| `POST` | `/api/connections/request` | Send an alumni connection request |
-| `GET` | `/api/student/connections` | View student connections |
+### Alumni
 
-</details>
+- `GET /api/alumni/dashboard`
+- `POST /api/opportunities`
+- `POST /api/connections/:id/respond`
 
-<details>
-<summary><strong>Alumni</strong></summary>
+### Admin
 
-| Method | Endpoint | Purpose |
-| --- | --- | --- |
-| `GET` | `/api/alumni/dashboard` | Load alumni dashboard data |
-| `GET` | `/api/connections/requests` | View pending requests |
-| `POST` | `/api/connections/:connectionId/respond` | Accept or reject a request |
-| `POST` | `/api/opportunities` | Create a job or internship |
-| `DELETE` | `/api/opportunities/:id` | Delete an opportunity |
+- `GET /api/admin/stats`
+- `GET /api/admin/pending-approvals`
+- `POST /api/admin/approve-student/:id`
+- `POST /api/admin/bulk-graduate`
 
-</details>
+### Chatbot
 
-<details>
-<summary><strong>Admin</strong></summary>
-
-| Method | Endpoint | Purpose |
-| --- | --- | --- |
-| `GET` | `/api/admin/stats` | View system statistics |
-| `GET` | `/api/admin/pending-approvals` | View pending users |
-| `POST` | `/api/admin/approve-student/:userId` | Approve a student |
-| `GET` | `/api/admin/final-year-students` | View graduation candidates |
-| `POST` | `/api/admin/bulk-graduate` | Graduate multiple students |
-| `GET` | `/api/admin/duplicates` | Find duplicate accounts |
-| `POST` | `/api/admin/merge-accounts` | Merge duplicate accounts |
-| `GET` | `/api/admin/insights` | View analytics insights |
-
-</details>
-
-<details>
-<summary><strong>Events, Messages, Notifications, and Chatbot</strong></summary>
-
-| Method | Endpoint | Purpose |
-| --- | --- | --- |
-| `GET` | `/api/events` | View public events |
-| `POST` | `/api/events/:id/register` | Register for an event |
-| `POST` | `/api/messages/send` | Send a message |
-| `GET` | `/api/messages/conversations` | View conversations |
-| `GET` | `/api/notifications` | View notifications |
-| `PUT` | `/api/notifications/:id/read` | Mark notification as read |
-| `POST` | `/api/chatbot/message` | Send a message to AlumniBot |
-| `GET` | `/api/chatbot/history` | Load chatbot history |
-| `DELETE` | `/api/chatbot/history` | Clear chatbot history |
-
-</details>
-
----
-
-## Interactive Walkthrough
-
-### Student Flow
-
-```mermaid
-sequenceDiagram
-    participant S as Student
-    participant UI as React App
-    participant API as Express API
-    participant DB as MongoDB
-
-    S->>UI: Login
-    UI->>API: POST /api/auth/login
-    API->>DB: Validate user
-    API-->>UI: JWT + user role
-    S->>UI: Open alumni recommendations
-    UI->>API: GET /api/student/recommendations
-    API->>DB: Read profile, skills, alumni, opportunities
-    API-->>UI: Ranked matches
-    S->>UI: Send connection request
-    UI->>API: POST /api/connections/request
-    API->>DB: Save request + notification
-```
-
-### Admin Flow
-
-```mermaid
-sequenceDiagram
-    participant A as Admin
-    participant UI as Admin Dashboard
-    participant API as Express API
-    participant DB as MongoDB
-
-    A->>UI: Review pending approvals
-    UI->>API: GET /api/admin/pending-approvals
-    API->>DB: Fetch pending students
-    API-->>UI: Pending list
-    A->>UI: Approve student
-    UI->>API: POST /api/admin/approve-student/:userId
-    API->>DB: Update status
-    API-->>UI: Approval complete
-```
+- `POST /api/chatbot/message`
+- `GET /api/chatbot/history`
+- `DELETE /api/chatbot/history`
 
 ---
 
 ## Future Enhancements
 
-- Add production deployment instructions.
-- Add screenshots for each role dashboard.
-- Add seed data for demo users, opportunities, and events.
-- Add automated API tests.
-- Move backend schemas into separate model files as the API grows.
-- Add rate limiting and stronger production security headers.
+- Add deployment instructions.
+- Add screenshots and demo GIFs.
+- Add automated API testing.
+- Improve security and rate limiting.
+- Refactor backend into separate modules.
+- Add seed data for demonstrations.
 
 ---
 
